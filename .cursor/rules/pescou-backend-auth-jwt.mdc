@@ -1,0 +1,16 @@
+---
+description: JWT, Passport e auth HTTP no pescou-backend
+globs: pescou-backend/src/modules/auth/**/*.ts
+alwaysApply: false
+---
+
+# Auth / JWT (pescou-backend)
+
+Leia: `agentes/prompts/sec` (seção Autenticação).
+
+- Usar `configService.getOrThrow('JWT_SECRET')` em **JwtModule** e **JwtStrategy** — não misturar `process.env` com `ConfigService` de forma inconsistente.
+- Definir expiração curta para access tokens em produção; refresh tokens com armazenamento seguro e rotação se forem introduzidos.
+- Endpoints `/auth/login` e registro: DTOs + **rate limiting** (bruteforce / password spraying).
+- Mensagens de erro de login uniformes para reduzir enumeração de contas (equilibrar com UX).
+- Nunca logar tokens ou passwords.
+- Payload em `JwtStrategy.validate` deve corresponder ao que os controllers esperam (`user_id`, `tenant_id`, `role`).

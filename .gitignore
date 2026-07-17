@@ -1,0 +1,34 @@
+# Dependências e builds
+**/node_modules/
+**/dist/
+**/coverage/
+**/.nuxt/
+**/.output/
+**/.nitro/
+**/.cache/
+
+# Variáveis e credenciais locais
+**/.env
+**/.env.*
+!**/.env.example
+**/*service-account*.json
+**/*credentials*.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Dados brutos da Receita e saídas locais
+comercial-backend/data/empresas-br-sample/testdata/*
+!comercial-backend/data/empresas-br-sample/testdata/README.md
+comercial-backend/data/**/*.csv
+comercial-backend/data/**/*.zip
+comercial-backend/data/**/*.gz
+comercial-backend/data/**/*.ndjson
+
+# Logs e arquivos do sistema/IDE
+**/*.log
+**/.DS_Store
+**/.idea/
+**/.fleet/
+Thumbs.db

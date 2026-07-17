@@ -1,0 +1,20 @@
+services:
+  ms-template:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pescou-ms-template
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: ${DOCKER_DB_HOST:-host.docker.internal}
+      DB_PORT: ${DOCKER_DB_PORT:-5432}
+    ports:
+      - '3002:3002'
+    networks:
+      - pescou-network
+
+networks:
+  pescou-network:
+    external: true

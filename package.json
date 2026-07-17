@@ -1,0 +1,13 @@
+{
+  "name": "pescou",
+  "private": true,
+  "description": "Ecossistema Pescou — orquestração Docker (simulação Cloud Run)",
+  "scripts": {
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:ps": "docker compose ps",
+    "docker:seed": "docker compose exec pescou-backend node dist/database/seed.js",
+    "docker:tools": "docker compose --profile tools up -d adminer"
+  }
+}

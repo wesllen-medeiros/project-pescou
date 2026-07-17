@@ -1,0 +1,51 @@
+:root {
+  --pescou-azul-escuro: #0052ff;
+  --pescou-azul-claro: #40a9ff;
+  --pescou-azul-accent: #00d8ff;
+  --pescou-fundo-escuro: #020617;
+
+  --primary-color: var(--pescou-azul-escuro);
+  --secondary-color: var(--pescou-azul-claro);
+
+  --color-sucesso: #22c55e;
+  --color-erro: #ef4444;
+  --color-alerta: #eab308;
+
+  --sidebar-largura: 280px;
+  --sidebar-largura-recolhida: 72px;
+  --topbar-altura: 84px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --sombra-card: 0 2px 12px rgba(15, 23, 42, 0.04);
+  --fundo-pagina: #f1f5f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #0f172a;
+  background: var(--fundo-pagina);
+}
+
+a {
+  color: var(--pescou-azul-escuro);
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}

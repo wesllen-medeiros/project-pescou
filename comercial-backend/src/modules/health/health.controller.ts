@@ -1,0 +1,12 @@
+import { Controller, Get } from '@nestjs/common';
+
+@Controller('health')
+export class HealthController {
+  @Get()
+  verificar() {
+    return {
+      status: 'ok',
+      servico: process.env.SERVICE_NAME ?? 'pescou-ms-template',
+    };
+  }
+}

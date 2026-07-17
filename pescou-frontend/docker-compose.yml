@@ -1,0 +1,39 @@
+# Produção — mesmo cenário do Cloud Run (build multi-stage, sem volumes de código).
+# Para hot-reload local, use: docker compose -f docker-compose.dev.yml up --build
+
+services:
+  pescou-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NUXT_PUBLIC_API_CORE_BASE: ${NUXT_PUBLIC_API_CORE_BASE:-http://localhost:3001/api}
+        NUXT_PUBLIC_API_COMERCIAL_BASE: ${NUXT_PUBLIC_API_COMERCIAL_BASE:-http://localhost:3003/api}
+    container_name: pescou-frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NUXT_API_CORE_INTERNAL: http://pescou-backend:3001/api
+      NUXT_API_COMERCIAL_INTERNAL: http://comercial-backend:3003/api
+    ports:
+      - '3000:3000'
+    networks:
+      - pescou-network
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "node -e \"require('http').get('http://127.0.0.1:3000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  pescou-network:
+    external: true

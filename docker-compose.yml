@@ -1,0 +1,159 @@
+# Simula o ambiente de produção (Cloud Run) localmente.
+# - Builds multi-stage (sem volumes de código)
+# - NODE_ENV=production
+# - URLs públicas no build do frontend; URLs internas em runtime (SSR)
+#
+# Uso (primeira vez, se a rede ainda não existir: docker network create pescou-network):
+#   cp .env.example .env
+#   docker compose up --build -d
+#   docker compose exec pescou-backend node dist/database/seed.js
+
+name: pescou
+
+services:
+  pescou-postgres:
+    image: postgres:16-alpine
+    container_name: pescou-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-pescou}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pescou}
+      POSTGRES_DB: ${DB_NAME:-pescou}
+    ports:
+      - '${DB_PORT_HOST:-5433}:5432'
+    volumes:
+      - pescou-postgres-data:/var/lib/postgresql/data
+      - ./pescou-backend/docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    networks:
+      - pescou-network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME:-pescou} -d ${DB_NAME:-pescou}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pescou-backend:
+    build:
+      context: ./pescou-backend
+      dockerfile: Dockerfile
+    container_name: pescou-backend
+    restart: unless-stopped
+    env_file:
+      - ./pescou-backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      SERVICE_NAME: pescou-backend
+      DB_HOST: pescou-postgres
+      DB_PORT: 5432
+      DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - '3001:3001'
+    depends_on:
+      pescou-postgres:
+        condition: service_healthy
+    networks:
+      - pescou-network
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "node -e \"require('http').get('http://127.0.0.1:3001/api/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  comercial-backend:
+    build:
+      context: ./comercial-backend
+      dockerfile: Dockerfile
+    container_name: comercial-backend
+    restart: unless-stopped
+    env_file:
+      - ./comercial-backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3003
+      SERVICE_NAME: comercial-backend
+      DB_HOST: pescou-postgres
+      DB_PORT: 5432
+      DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - '3003:3003'
+    depends_on:
+      pescou-postgres:
+        condition: service_healthy
+      pescou-backend:
+        condition: service_healthy
+    networks:
+      - pescou-network
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "node -e \"require('http').get('http://127.0.0.1:3003/api/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  pescou-frontend:
+    build:
+      context: ./pescou-frontend
+      dockerfile: Dockerfile
+      args:
+        NUXT_PUBLIC_API_CORE_BASE: ${NUXT_PUBLIC_API_CORE_BASE:-http://localhost:3001/api}
+        NUXT_PUBLIC_API_COMERCIAL_BASE: ${NUXT_PUBLIC_API_COMERCIAL_BASE:-http://localhost:3003/api}
+    container_name: pescou-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NUXT_API_CORE_INTERNAL: http://pescou-backend:3001/api
+      NUXT_API_COMERCIAL_INTERNAL: http://comercial-backend:3003/api
+    ports:
+      - '3000:3000'
+    depends_on:
+      pescou-backend:
+        condition: service_healthy
+      comercial-backend:
+        condition: service_healthy
+    networks:
+      - pescou-network
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "node -e \"require('http').get('http://127.0.0.1:3000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  adminer:
+    profiles: ['tools']
+    image: adminer:4
+    container_name: pescou-adminer
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    depends_on:
+      pescou-postgres:
+        condition: service_healthy
+    networks:
+      - pescou-network
+
+volumes:
+  pescou-postgres-data:
+
+networks:
+  pescou-network:
+    name: pescou-network
+    external: true

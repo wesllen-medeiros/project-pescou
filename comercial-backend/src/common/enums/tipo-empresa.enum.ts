@@ -1,0 +1,8 @@
+export enum TipoEmpresa {
+  B2B = 'b2b',
+  B2C = 'b2c',
+  B2B2C = 'b2b2c',
+  MARKETPLACE = 'marketplace',
+  SERVICOS = 'servicos',
+  INDUSTRIA = 'industria',
+}

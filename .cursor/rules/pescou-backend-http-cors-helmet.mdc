@@ -1,0 +1,15 @@
+---
+description: CORS, Helmet, cookies e limites HTTP — pescou-backend
+globs: pescou-backend/src/main.ts
+alwaysApply: false
+---
+
+# HTTP / transporte (pescou-backend)
+
+Leia: `agentes/prompts/sec` (seção Segurança HTTP).
+
+- `enableCors()` deve usar **allowlist** de origens (variável de ambiente, ex: `CORS_ORIGINS`), não aceitar qualquer origem em produção.
+- Adicionar `helmet()` para cabeçalhos seguros padrão.
+- Considerar `@nestjs/throttler` ou rate limit no reverse proxy, especialmente em `/auth/*` e webhooks.
+- Limitar tamanho de body para JSON e uploads quando aplicável.
+- Cookies (se usados): `Secure`, `HttpOnly`, `SameSite` adequados.

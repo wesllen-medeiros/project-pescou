@@ -1,0 +1,14 @@
+---
+description: Padrões Vue/Nuxt do Pescou — consultar skills em agentes/
+globs: pescou-frontend/**/*.{vue,ts,tsx}
+alwaysApply: false
+---
+
+# Frontend (pescou-frontend)
+
+Antes de implementar, leia:
+
+- `agentes/skills/03-padroes-frontend/SKILL.md`
+- `agentes/skills/04-padroes-ux-feedback/SKILL.md`
+
+Resumo: Composition API (`script setup`), props/emits tipados, `<style scoped>`, cores da marca (`--pescou-azul-escuro` / `--pescou-azul-claro` em `assets/css/main.css`), logos em `/brand/login.png`, `/brand/sidebar.png`, `/favicon.png`.

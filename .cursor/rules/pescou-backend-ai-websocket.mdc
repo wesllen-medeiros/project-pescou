@@ -1,0 +1,16 @@
+---
+description: IA, LLM e WebSocket — pescou-backend
+globs: pescou-backend/src/modules/ai/**/*.ts
+alwaysApply: false
+---
+
+# IA e WebSocket (pescou-backend)
+
+Leia: `agentes/prompts/sec` (seção IA/LLM).
+
+- **Autenticar** ligações WebSocket antes de processar mensagens (JWT assinado, ticket de curta duração, etc.).
+- Nunca usar `userId`, `tenant_id` ou identidade enviados pelo cliente sem validar contra o token.
+- Tratar prompt injection: instruções de sistema privilegiadas só do servidor; limitar tools e argumentos.
+- `JSON.parse` em streams de LLM: try/catch; validar schema mínimo antes de tool calls.
+- Não logar conteúdo de conversas nem chaves API; evitar API keys em query strings.
+- Ferramentas que escrevem na BD: validação forte dos argumentos, filtro por `tenant_id` e quotas.

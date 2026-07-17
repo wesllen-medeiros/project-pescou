@@ -1,0 +1,17 @@
+{
+  "name": "empresas-br-ingest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ingestão CNPJ Receita → curated (só ativas) → GCS/BigQuery",
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/ingest.mjs",
+    "ingest:receita-sp-dev": "node src/rodar-ingest-dev-sp.mjs",
+    "ingest:sample-dev": "node src/rodar-ingest-sample-dev.mjs",
+    "gerar-sample": "node src/gerar-sample.mjs",
+    "test": "node --test src/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

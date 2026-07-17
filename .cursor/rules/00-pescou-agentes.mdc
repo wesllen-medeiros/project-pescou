@@ -1,0 +1,42 @@
+---
+description: Fonte obrigatória de padrões do Pescou — pasta agentes/
+alwaysApply: true
+---
+
+# Pescou — consultar `agentes/` antes de agir
+
+Antes de implementar, revisar ou refatorar código neste repositório, **leia** os arquivos relevantes em `agentes/`. Não improvise padrões fora dessa pasta.
+
+## Quando ler
+
+| Situação | Arquivo(s) em `agentes/` |
+|----------|--------------------------|
+| Qualquer tarefa de código | `README.md` + skill aplicável abaixo |
+| Backend NestJS (novo módulo) | `workflows/create-module.md` + `skills/02-arquitetura-backend/SKILL.md` |
+| Backend NestJS (geral) | `skills/01-desenvolvimento-limpo/SKILL.md` + `skills/02-arquitetura-backend/SKILL.md` |
+| Frontend Vue/Nuxt | `skills/03-padroes-frontend/SKILL.md` + `skills/04-padroes-ux-feedback/SKILL.md` |
+| Antes de commit/PR | `skills/05-validacao-qa-pre-commit/SKILL.md` + `skills/06-processo-git-flow/SKILL.md` |
+| Revisão de PR | `skills/07-revisao-codigo-pre-merge/SKILL.md` |
+| Auditoria de segurança | `prompts/sec` |
+| Infra / GCP / proxy DB | `core/README.md` (fora de `agentes/`, mas complementar) |
+
+## Skills (ordem de prioridade)
+
+1. `agentes/skills/01-desenvolvimento-limpo/SKILL.md`
+2. `agentes/skills/02-arquitetura-backend/SKILL.md`
+3. `agentes/skills/03-padroes-frontend/SKILL.md`
+4. `agentes/skills/04-padroes-ux-feedback/SKILL.md`
+5. `agentes/skills/05-validacao-qa-pre-commit/SKILL.md`
+6. `agentes/skills/06-processo-git-flow/SKILL.md`
+7. `agentes/skills/07-revisao-codigo-pre-merge/SKILL.md`
+
+## Regras obrigatórias do projeto
+
+- **Idioma**: lógica de negócio em português (`buscarLead`, não `getLead`).
+- **Backend**: padrão C-S-R-M; multi-tenant com `tenant_id`; sem segredos no código.
+- **Logs**: `Logger` do NestJS — nunca `console.log`.
+- **Git**: Conventional Commits; branches `feat/*`, `fix/*`, `refactor/*` — nunca commit direto em `main`/`develop`.
+
+## Produto
+
+Visão de negócio e arquitetura: `PRD.md` na raiz do repositório.

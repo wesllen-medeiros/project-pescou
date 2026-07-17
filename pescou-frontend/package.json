@@ -1,0 +1,22 @@
+{
+  "name": "pescou-frontend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "start:prod": "node .output/server/index.mjs",
+    "docker:up": "docker compose up --build -d",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up --build",
+    "docker:stop": "docker compose down",
+    "docker:stop:dev": "docker compose -f docker-compose.dev.yml down"
+  },
+  "dependencies": {
+    "nuxt": "^4.4.8",
+    "vue": "^3.5.39",
+    "vue-router": "^5.1.0"
+  }
+}

@@ -1,0 +1,15 @@
+---
+description: ValidationPipe, DTOs e entrada no pescou-backend
+globs: pescou-backend/src/**/*.ts
+alwaysApply: false
+---
+
+# Validação e DTOs (pescou-backend)
+
+Referência: `agentes/prompts/sec` — seção Validação de entrada.
+
+- Preferir `app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))` em `pescou-backend/src/main.ts`.
+- Substituir `@Body() x: any` por classes DTO com `class-validator`.
+- `JSON.parse` em dados externos: try/catch, limite de tamanho e validação de forma (ex.: mensagens WebSocket, webhooks Meta).
+- Evitar regex complexas em input sem limite (ReDoS).
+- Revisar campos sensíveis em entidades TypeORM antes de expor em respostas JSON (tokens OAuth, senhas, dados LGPD).

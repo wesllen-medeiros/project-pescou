@@ -1,0 +1,39 @@
+# Desenvolvimento com hot-reload — NÃO representa produção/Cloud Run.
+# Use apenas para iterar UI rapidamente. Para simular deploy: docker compose up --build
+
+services:
+  pescou-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: pescou-frontend-dev
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+      NUXT_PUBLIC_API_CORE_BASE: ${NUXT_PUBLIC_API_CORE_BASE:-http://localhost:3001/api}
+      NUXT_PUBLIC_API_COMERCIAL_BASE: ${NUXT_PUBLIC_API_COMERCIAL_BASE:-http://localhost:3003/api}
+      NUXT_API_CORE_INTERNAL: http://pescou-backend:3001/api
+      NUXT_API_COMERCIAL_INTERNAL: http://comercial-backend:3003/api
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - pescou-frontend-node-modules:/app/node_modules
+      - pescou-frontend-nuxt:/app/.nuxt
+    entrypoint: ["/bin/sh", "/app/docker/entrypoint.dev.sh"]
+    networks:
+      - pescou-network
+
+volumes:
+  pescou-frontend-node-modules:
+  pescou-frontend-nuxt:
+
+networks:
+  pescou-network:
+    external: true

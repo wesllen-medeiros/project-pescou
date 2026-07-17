@@ -1,0 +1,16 @@
+---
+description: Autorização, IDOR e multi-tenant no pescou-backend
+globs: pescou-backend/src/modules/**/*.controller.ts
+alwaysApply: false
+---
+
+# Controle de acesso (pescou-backend)
+
+Referência: `agentes/prompts/sec` — seção Autorização.
+
+- Por padrão: usuário só acessa **recursos do próprio tenant**; admin da plataforma só com guard explícito.
+- Evitar `GET` listagens globais sem filtro por `tenant_id`.
+- `PUT`/`PATCH`/`DELETE`: validar ownership **no serviço** (não só ocultar campos no mapper).
+- Não expor CRUD de tenants, usuários ou configurações de agente a qualquer JWT autenticado sem papel adequado.
+- `Partial<Entity>` no `@Body()` sem whitelist facilita mass assignment (ex.: `role: 'admin_plataforma'`).
+- Rotas dinâmicas (`:id`): usar pipes (`ParseUUIDPipe` / `ParseIntPipe`) e validar existência + permissão + tenant.
